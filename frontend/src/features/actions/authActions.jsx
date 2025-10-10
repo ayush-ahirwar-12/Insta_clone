@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 import { axiosInstance } from "../../config/axiosInstance"
-import { addUser } from "../reducers/authSlice";
+import { addUser, removeUser } from "../reducers/authSlice";
 
 export const userRegisterApi = (data)=>async(dispatch)=>{
         try {
@@ -26,3 +26,16 @@ export const loginUserApi = (data) => async (dispatch) => {
     console.log("error in login", error);
   }
 };
+
+export const logoutUserApi = (data)=>async(dispatch)=>{
+  try {
+    let response = await axiosInstance.post("/auth/logout")
+    dispatch(removeUser())
+    console.log("user logout");
+    
+
+  } catch (error) {
+    console.log("error in user logout");
+    
+  }
+}

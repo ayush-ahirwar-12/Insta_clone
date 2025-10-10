@@ -12,6 +12,8 @@ import {
   Grid
 } from 'lucide-react';
 import { NavLink as RouterNavLink, useLocation } from "react-router";
+import { useDispatch } from 'react-redux';
+import { logoutUserApi } from '../../features/actions/authActions';
 
 
 const navLinks = [
@@ -24,10 +26,19 @@ const navLinks = [
   { name: "Create", icon: <PlusSquare className="w-6 h-6" /> },
   { name: "Profile", icon: <User className="w-6 h-6 rounded-full object-cover" />, isProfile: true },
   { name: "More", icon: <Menu className="w-6 h-6" /> },
-  { name: "Also from Meta", icon: <Grid className="w-6 h-6" /> },
+  { name: "more about meta", icon: <Grid className="w-6 h-6" /> },
 ];
 
 const NavLink = () => {
+  const dispatch = useDispatch();
+  const logoutHandler = ()=>{
+    try {
+      let res = dispatch(logoutUserApi());
+    } catch (error) {
+      console.log("error in logout",error);
+      
+    }
+  }
   return (
     <div className=" flex flex-col py-6 px-2 w-56">
       {navLinks.map(({ name, icon, active, badge, to, isProfile }, idx) => (
@@ -51,6 +62,7 @@ const NavLink = () => {
           </span>
         </RouterNavLink>
       ))}
+      <button onClick={logoutHandler}>Log Out</button>
     </div>
   );
 };
